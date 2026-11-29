@@ -19,28 +19,32 @@
  */
 
 // ** Database settings - You can get this info from your web host ** //
-/** The name of the database for WordPress */
-define( 'DB_NAME', 'TEAM-PORTFOLIO' );
 
-/** Database username */
-define( 'DB_USER', 'root' );
+/** Database settings from Render environment variables */
+define( 'DB_NAME', getenv('DB_NAME') ?: 'team-portfolio' );
+define( 'DB_USER', getenv('DB_USER') ?: 'root' );
+define( 'DB_PASSWORD', getenv('DB_PASSWORD') ?: '' );
+define( 'DB_HOST', getenv('DB_HOST') ?: 'localhost' );
 
-/** Database password */
-define( 'DB_PASSWORD', '' );
-
-/** Database hostname */
-define( 'DB_HOST', 'localhost' );
-
-/** Database charset to use in creating database tables. */
 define( 'DB_CHARSET', 'utf8mb4' );
-
-/** The database collate type. Don't change this if in doubt. */
 define( 'DB_COLLATE', '' );
 
-if ( !defined('WP_CLI') ) {
-    define( 'WP_SITEURL', 'http://localhost/team-portfolio/' );
-    define( 'WP_HOME',    'http://localhost/team-portfolio/' );
+/** Enable encrypted MySQL connection */
+define( 'MYSQL_CLIENT_FLAGS', MYSQLI_CLIENT_SSL );
+
+/** Website URL */
+$site_url = getenv('WP_SITEURL') ?: 'http://localhost/team-portfolio';
+define( 'WP_SITEURL', $site_url );
+define( 'WP_HOME', getenv('WP_HOME') ?: $site_url );
+
+/** HTTPS behind Render proxy */
+if (
+    isset($_SERVER['HTTP_X_FORWARDED_PROTO']) &&
+    $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https'
+) {
+    $_SERVER['HTTPS'] = 'on';
 }
+
 
 
 
