@@ -34,6 +34,9 @@ class Ryzen4_SSL_WPDB extends wpdb {
         }
 
         $ca_file = '/etc/secrets/ca.pem';
+        error_log('RYZEN4 CA FILE EXISTS: ' . (file_exists($ca_file) ? 'YES' : 'NO'));
+error_log('RYZEN4 CA FILE READABLE: ' . (is_readable($ca_file) ? 'YES' : 'NO'));
+error_log('RYZEN4 CA FILE SIZE: ' . (file_exists($ca_file) ? filesize($ca_file) : 'N/A'));
 
         if ( ! is_readable( $ca_file ) ) {
             error_log('RYZEN4 ERROR: CA FILE NOT FOUND');
