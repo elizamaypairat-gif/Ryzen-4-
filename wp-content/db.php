@@ -1,4 +1,3 @@
-
 <?php
 error_log('RYZEN4 DB DROP-IN LOADED');
 
