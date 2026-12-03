@@ -6,7 +6,7 @@ error_log(
     'RYZEN4 WPDB CLASS EXISTS: ' .
     (class_exists('wpdb') ? 'YES' : 'NO')
 );
-error_log('RYZEN4 DB DROP-IN LOADED');
+
 
 class Ryzen4_SSL_WPDB extends wpdb {
 
