@@ -1,6 +1,6 @@
 
 FROM wordpress:php8.2-apache
 
-COPY . /usr/src/wordpress/
+COPY . /var/www/html/
 
 EXPOSE 80
