@@ -5,6 +5,7 @@ error_log('RYZEN4 DB DROP-IN LOADED');
 class Ryzen4_SSL_WPDB extends wpdb {
 
     public function db_connect( $allow_bail = true ) {
+        error_log('RYZEN4 DB_CONNECT ENTERED');
 
         $this->is_mysql = true;
         mysqli_report( MYSQLI_REPORT_OFF );
