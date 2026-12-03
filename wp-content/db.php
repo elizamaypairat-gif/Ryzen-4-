@@ -56,6 +56,7 @@ class Ryzen4_SSL_WPDB extends wpdb {
         );
 
         if ( $this->dbh->connect_errno ) {
+            error_log( 'RYZEN4 MYSQL ERROR (' . mysqli_connect_errno() . '): ' . mysqli_connect_error() );
             $this->dbh = null;
 
             if ( $allow_bail ) {
