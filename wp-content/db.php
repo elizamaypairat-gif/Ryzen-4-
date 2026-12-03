@@ -1,5 +1,6 @@
 
 <?php
+error_log('RYZEN4 DB DROP-IN LOADED');
 /**
  * RYZEN 4 - Secure MySQL connection using Aiven CA certificate.
  */
