@@ -1,7 +1,7 @@
 
 FROM wordpress:php8.2-apache
 
-RUN usermod -a -G 1000 www-data
+RUN groupadd -g 1000 rendergroup && usermod -a -G rendergroup www-data
 
 COPY . /var/www/html/
 
