@@ -47,6 +47,7 @@ class Ryzen4_SSL_WPDB extends wpdb {
 
         $flags = defined( 'MYSQL_CLIENT_FLAGS' ) ? MYSQL_CLIENT_FLAGS : 0;
 
+        error_log('RYZEN4: ABOUT TO CONNECT TO AIVEN');
         @mysqli_real_connect(
             $this->dbh,
             $host,
@@ -57,6 +58,7 @@ class Ryzen4_SSL_WPDB extends wpdb {
             $socket,
             $flags
         );
+        error_log('RYZEN4: MYSQL CONNECT ATTEMPT FINISHED');
 
         if ( $this->dbh->connect_errno ) {
 
