@@ -108,9 +108,18 @@ class Ryzen4_SSL_WPDB extends wpdb {
     }
 }
 
+error_log(
+    'RYZEN4 WP_SETUP_CONFIG: ' .
+    (defined('WP_SETUP_CONFIG') ? 'YES' : 'NO')
+);
+
+error_log('RYZEN4: CREATING CUSTOM WPDB');
+
 $wpdb = new Ryzen4_SSL_WPDB(
     DB_USER,
     DB_PASSWORD,
     DB_NAME,
     DB_HOST
 );
+
+error_log('RYZEN4: CUSTOM WPDB CREATED');
