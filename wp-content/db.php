@@ -1,9 +1,6 @@
 
 <?php
 error_log('RYZEN4 DB DROP-IN LOADED');
-/**
- * RYZEN 4 - Secure MySQL connection using Aiven CA certificate.
- */
 
 class Ryzen4_SSL_WPDB extends wpdb {
 
@@ -32,10 +29,15 @@ class Ryzen4_SSL_WPDB extends wpdb {
         $ca_file = '/etc/secrets/ca.pem';
 
         if ( ! is_readable( $ca_file ) ) {
+            error_log('RYZEN4 ERROR: CA FILE NOT FOUND');
+
             $this->dbh = null;
 
             if ( $allow_bail ) {
-                $this->bail( 'Aiven CA certificate not found or unreadable.', 'db_connect_fail' );
+                $this->bail(
+                    'Aiven CA certificate not found or unreadable.',
+                    'db_connect_fail'
+                );
             }
 
             return false;
@@ -57,15 +59,26 @@ class Ryzen4_SSL_WPDB extends wpdb {
         );
 
         if ( $this->dbh->connect_errno ) {
-            error_log( 'RYZEN4 MYSQL ERROR (' . mysqli_connect_errno() . '): ' . mysqli_connect_error() );
+
+            error_log(
+                'RYZEN4 MYSQL ERROR (' .
+                $this->dbh->connect_errno . '): ' .
+                $this->dbh->connect_error
+            );
+
             $this->dbh = null;
 
             if ( $allow_bail ) {
-                $this->bail( '<h1>Error establishing a database connection</h1>', 'db_connect_fail' );
+                $this->bail(
+                    '<h1>Error establishing a database connection</h1>',
+                    'db_connect_fail'
+                );
             }
 
             return false;
         }
+
+        error_log('RYZEN4 MYSQL CONNECTED');
 
         if ( ! $this->has_connected ) {
             $this->init_charset();
@@ -75,10 +88,26 @@ class Ryzen4_SSL_WPDB extends wpdb {
         $this->set_charset( $this->dbh );
         $this->ready = true;
         $this->set_sql_mode();
+
         $this->select( $this->dbname, $this->dbh );
+
+        if ( mysqli_errno( $this->dbh ) ) {
+            error_log(
+                'RYZEN4 DB SELECT ERROR (' .
+                mysqli_errno( $this->dbh ) . '): ' .
+                mysqli_error( $this->dbh )
+            );
+        } else {
+            error_log('RYZEN4 DB SELECT OK');
+        }
 
         return true;
     }
 }
 
-$wpdb = new Ryzen4_SSL_WPDB( DB_USER, DB_PASSWORD, DB_NAME, DB_HOST );
+$wpdb = new Ryzen4_SSL_WPDB(
+    DB_USER,
+    DB_PASSWORD,
+    DB_NAME,
+    DB_HOST
+);
